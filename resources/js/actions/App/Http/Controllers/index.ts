@@ -4,6 +4,7 @@ import SupplierDocumentController from './SupplierDocumentController'
 import ProcurementController from './ProcurementController'
 import LotController from './LotController'
 import ActivityLogController from './ActivityLogController'
+import UserController from './UserController'
 import Settings from './Settings'
 const Controllers = {
     DashboardController: Object.assign(DashboardController, DashboardController),
@@ -12,6 +13,7 @@ SupplierDocumentController: Object.assign(SupplierDocumentController, SupplierDo
 ProcurementController: Object.assign(ProcurementController, ProcurementController),
 LotController: Object.assign(LotController, LotController),
 ActivityLogController: Object.assign(ActivityLogController, ActivityLogController),
+UserController: Object.assign(UserController, UserController),
 Settings: Object.assign(Settings, Settings),
 }
 

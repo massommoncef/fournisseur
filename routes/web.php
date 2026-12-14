@@ -6,6 +6,7 @@ use App\Http\Controllers\LotController;
 use App\Http\Controllers\ProcurementController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierDocumentController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -40,6 +41,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Journal des actions
     Route::get('activity', [ActivityLogController::class, 'index'])->name('activity.index');
+
+    // Comptes utilisateurs (administrateur).
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
 });
 
 require __DIR__.'/settings.php';

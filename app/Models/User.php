@@ -36,6 +36,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
+    /**
+     * Libellé affiché dans le journal des actions.
+     */
+    public function activityLabel(): string
+    {
+        return "{$this->name} ({$this->email})";
+    }
+
     public function hasRole(Role ...$roles): bool
     {
         return in_array($this->role, $roles, true);

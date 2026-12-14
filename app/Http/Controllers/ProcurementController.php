@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\ProcurementState;
 use App\Enums\ProcurementType;
+use App\Enums\SupplierStatus;
 use App\Models\ActivityLog;
 use App\Models\Procurement;
 use App\Models\Supplier;
@@ -32,6 +33,15 @@ class ProcurementController extends Controller
                 ['value' => 'done', 'label' => 'Achevées'],
             ],
             'qualityLabels' => Procurement::QUALITY_LABELS,
+            // Pour la saisie d'un engagement depuis cette page : liste des fournisseurs (hors archivés) et états possibles.
+            'suppliers' => $request->user()->can('manage-suppliers')
+                ? Supplier::query()
+                    ->where('status', '!=', SupplierStatus::Archived->value)
+                    ->orderBy('name')
+                    ->get(['id', 'name'])
+                    ->map(fn (Supplier $supplier) => ['value' => (string) $supplier->id, 'label' => $supplier->name])
+                : [],
+            'procurementStates' => collect(ProcurementState::cases())->map(fn ($state) => ['value' => $state->value, 'label' => $state->label()]),
             'procurements' => Procurement::query()
                 ->with('supplier:id,name')
                 ->when($filters['search'] ?? null, fn ($query, string $search) => $query->search($search))

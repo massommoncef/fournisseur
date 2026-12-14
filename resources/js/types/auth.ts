@@ -19,6 +19,7 @@ export type Auth = {
         deleteSuppliers: boolean;
         viewDashboard: boolean;
         viewActivity: boolean;
+        manageUsers: boolean;
         recordPreselection: boolean;
         manageLots: boolean;
     };

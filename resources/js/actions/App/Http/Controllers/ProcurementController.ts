@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
 export const store = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
 store.url = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ store.url = (args: { supplier: number | { id: number } } | [supplier: number | {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
 store.post = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ store.post = (args: { supplier: number | { id: number } } | [supplier: number | 
 
     /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
     const storeForm = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ store.post = (args: { supplier: number | { id: number } } | [supplier: number | 
 
             /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
         storeForm.post = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -80,7 +80,7 @@ store.post = (args: { supplier: number | { id: number } } | [supplier: number | 
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -95,7 +95,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -104,7 +104,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -113,7 +113,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -123,7 +123,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -133,7 +133,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -142,7 +142,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\ProcurementController::index
- * @see app/Http/Controllers/ProcurementController.php:22
+ * @see app/Http/Controllers/ProcurementController.php:23
  * @route '/procurements'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -158,7 +158,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\ProcurementController::update
- * @see app/Http/Controllers/ProcurementController.php:75
+ * @see app/Http/Controllers/ProcurementController.php:85
  * @route '/procurements/{procurement}'
  */
 export const update = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -173,7 +173,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::update
- * @see app/Http/Controllers/ProcurementController.php:75
+ * @see app/Http/Controllers/ProcurementController.php:85
  * @route '/procurements/{procurement}'
  */
 update.url = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -206,7 +206,7 @@ update.url = (args: { procurement: number | { id: number } } | [procurement: num
 
 /**
 * @see \App\Http\Controllers\ProcurementController::update
- * @see app/Http/Controllers/ProcurementController.php:75
+ * @see app/Http/Controllers/ProcurementController.php:85
  * @route '/procurements/{procurement}'
  */
 update.post = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -216,7 +216,7 @@ update.post = (args: { procurement: number | { id: number } } | [procurement: nu
 
     /**
 * @see \App\Http\Controllers\ProcurementController::update
- * @see app/Http/Controllers/ProcurementController.php:75
+ * @see app/Http/Controllers/ProcurementController.php:85
  * @route '/procurements/{procurement}'
  */
     const updateForm = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -226,7 +226,7 @@ update.post = (args: { procurement: number | { id: number } } | [procurement: nu
 
             /**
 * @see \App\Http\Controllers\ProcurementController::update
- * @see app/Http/Controllers/ProcurementController.php:75
+ * @see app/Http/Controllers/ProcurementController.php:85
  * @route '/procurements/{procurement}'
  */
         updateForm.post = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -237,7 +237,7 @@ update.post = (args: { procurement: number | { id: number } } | [procurement: nu
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\ProcurementController::complete
- * @see app/Http/Controllers/ProcurementController.php:132
+ * @see app/Http/Controllers/ProcurementController.php:142
  * @route '/procurements/{procurement}/completion'
  */
 export const complete = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -252,7 +252,7 @@ complete.definition = {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::complete
- * @see app/Http/Controllers/ProcurementController.php:132
+ * @see app/Http/Controllers/ProcurementController.php:142
  * @route '/procurements/{procurement}/completion'
  */
 complete.url = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -285,7 +285,7 @@ complete.url = (args: { procurement: number | { id: number } } | [procurement: n
 
 /**
 * @see \App\Http\Controllers\ProcurementController::complete
- * @see app/Http/Controllers/ProcurementController.php:132
+ * @see app/Http/Controllers/ProcurementController.php:142
  * @route '/procurements/{procurement}/completion'
  */
 complete.patch = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -295,7 +295,7 @@ complete.patch = (args: { procurement: number | { id: number } } | [procurement:
 
     /**
 * @see \App\Http\Controllers\ProcurementController::complete
- * @see app/Http/Controllers/ProcurementController.php:132
+ * @see app/Http/Controllers/ProcurementController.php:142
  * @route '/procurements/{procurement}/completion'
  */
     const completeForm = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -310,7 +310,7 @@ complete.patch = (args: { procurement: number | { id: number } } | [procurement:
 
             /**
 * @see \App\Http\Controllers\ProcurementController::complete
- * @see app/Http/Controllers/ProcurementController.php:132
+ * @see app/Http/Controllers/ProcurementController.php:142
  * @route '/procurements/{procurement}/completion'
  */
         completeForm.patch = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -326,7 +326,7 @@ complete.patch = (args: { procurement: number | { id: number } } | [procurement:
     complete.form = completeForm
 /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
 export const downloadDocument = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -341,7 +341,7 @@ downloadDocument.definition = {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
 downloadDocument.url = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -374,7 +374,7 @@ downloadDocument.url = (args: { procurement: number | { id: number } } | [procur
 
 /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
 downloadDocument.get = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -383,7 +383,7 @@ downloadDocument.get = (args: { procurement: number | { id: number } } | [procur
 })
 /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
 downloadDocument.head = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -393,7 +393,7 @@ downloadDocument.head = (args: { procurement: number | { id: number } } | [procu
 
     /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
     const downloadDocumentForm = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -403,7 +403,7 @@ downloadDocument.head = (args: { procurement: number | { id: number } } | [procu
 
             /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
         downloadDocumentForm.get = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -412,7 +412,7 @@ downloadDocument.head = (args: { procurement: number | { id: number } } | [procu
         })
             /**
 * @see \App\Http\Controllers\ProcurementController::downloadDocument
- * @see app/Http/Controllers/ProcurementController.php:98
+ * @see app/Http/Controllers/ProcurementController.php:108
  * @route '/procurements/{procurement}/document'
  */
         downloadDocumentForm.head = (args: { procurement: number | { id: number } } | [procurement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

@@ -48,15 +48,17 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureAuthorization(): void
     {
-        Gate::define('manage-suppliers', fn (User $user) => $user->hasRole(Role::Admin, Role::Manager, Role::Agent));
+        // L'administrateur ne saisit rien : il gère les comptes et consulte le journal.
+        Gate::define('manage-suppliers', fn (User $user) => $user->hasRole(Role::Manager, Role::Agent));
         Gate::define('change-supplier-status', fn (User $user) => $user->hasRole(Role::Manager));
         Gate::define('delete-suppliers', fn (User $user) => $user->hasRole(Role::Manager));
         Gate::define('view-dashboard', fn (User $user) => $user->hasRole(Role::Admin, Role::Manager, Role::Director));
         Gate::define('view-activity', fn (User $user) => $user->hasRole(Role::Admin));
+        Gate::define('manage-users', fn (User $user) => $user->hasRole(Role::Admin));
 
         // Les décisions (statut d'un fournisseur, présélection COPEO) sont réservées au responsable.
         Gate::define('record-preselection', fn (User $user) => $user->hasRole(Role::Manager));
-        Gate::define('manage-lots', fn (User $user) => $user->hasRole(Role::Admin, Role::Manager));
+        Gate::define('manage-lots', fn (User $user) => $user->hasRole(Role::Manager));
     }
 
     /**

@@ -29,6 +29,7 @@ const subjects: Record<string, string> = {
     SupplierDocument: 'Document',
     Procurement: 'Engagement',
     Lot: 'Lot',
+    User: 'Compte',
 };
 
 const display = (value: unknown): string => {

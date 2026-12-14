@@ -3,6 +3,7 @@ import {
     Building2,
     FileText,
     History,
+    KeyRound,
     Layers,
     LayoutGrid,
     Menu,
@@ -27,6 +28,7 @@ import { useInitials } from "@/hooks/use-initials";
 import { cn } from "@/lib/utils";
 import { dashboard } from "@/routes";
 import { index as activity } from "@/routes/activity";
+import { index as users } from "@/routes/users";
 import { index as lots } from "@/routes/lots";
 import { index as procurements } from "@/routes/procurements";
 import { index as suppliers } from "@/routes/suppliers";
@@ -86,6 +88,16 @@ export function SiteHeader() {
                       hint: "Historique des actions",
                       href: activity.url(),
                       icon: History,
+                  },
+              ]
+            : []),
+        ...(auth.can.manageUsers
+            ? [
+                  {
+                      title: "Comptes",
+                      hint: "Créer et modifier les comptes",
+                      href: users.url(),
+                      icon: KeyRound,
                   },
               ]
             : []),

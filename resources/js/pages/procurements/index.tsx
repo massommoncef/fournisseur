@@ -5,6 +5,7 @@ import {
     ExecutionCell,
     QualityStars,
 } from '@/components/execution';
+import { NewEngagementDialog } from '@/components/new-engagement-dialog';
 import { pageContainer, PageHero } from '@/components/page-hero';
 import { Pagination } from '@/components/pagination';
 import { tableHead } from '@/components/section-card';
@@ -23,6 +24,8 @@ type Props = {
     types: Option[];
     executions: Option[];
     qualityLabels: Record<number, string>;
+    suppliers: Option[];
+    procurementStates: Option[];
 };
 
 function Chips({
@@ -75,6 +78,8 @@ export default function ProcurementsIndex({
     types,
     executions,
     qualityLabels,
+    suppliers,
+    procurementStates,
 }: Props) {
     const { auth } = usePage().props;
     const { search, setSearch, visit, loading } = useLiveSearch(
@@ -90,6 +95,15 @@ export default function ProcurementsIndex({
                 eyebrow="Historique des engagements"
                 title="Commandes & marchés"
                 description="Tous les bons de commande, consultations et marchés passés avec les fournisseurs. À la livraison, « Réceptionner » enregistre la date réelle et l'appréciation, reprises sur la fiche du fournisseur."
+                actions={
+                    auth.can.manageSuppliers && (
+                        <NewEngagementDialog
+                            suppliers={suppliers}
+                            procurementTypes={types}
+                            procurementStates={procurementStates}
+                        />
+                    )
+                }
             />
 
             <div className={`${pageContainer} flex flex-col gap-5 py-8`}>
@@ -257,8 +271,13 @@ export default function ProcurementsIndex({
                                         colSpan={6}
                                         className="px-5 py-12 text-center text-muted-foreground"
                                     >
-                                        Aucun engagement ne correspond à cette
-                                        recherche.
+                                        {filters.search ||
+                                        filters.type ||
+                                        filters.execution
+                                            ? 'Aucun engagement ne correspond à cette recherche.'
+                                            : auth.can.manageSuppliers
+                                              ? 'Aucun engagement. Ajoutez-en un avec le bouton « Nouvel engagement » ci-dessus, ou depuis la fiche d’un fournisseur.'
+                                              : 'Aucun engagement enregistré pour le moment.'}
                                     </td>
                                 </tr>
                             )}

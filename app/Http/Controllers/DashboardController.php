@@ -89,8 +89,8 @@ class DashboardController extends Controller
                     'name' => $supplier->name,
                     'amount' => (float) $supplier->procurements_sum_amount,
                 ])->values(),
-            // Données des graphiques du bas de page.
-            'analytics' => $this->analytics(),
+            // Données des graphiques du bas de page : mis en commentaire avec les graphiques de resources/js/pages/dashboard.tsx.
+            // 'analytics' => $this->analytics(),
         ]);
     }
 

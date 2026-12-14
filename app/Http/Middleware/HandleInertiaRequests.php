@@ -47,6 +47,7 @@ class HandleInertiaRequests extends Middleware
                     'deleteSuppliers' => $request->user()?->can('delete-suppliers') ?? false,
                     'viewDashboard' => $request->user()?->can('view-dashboard') ?? false,
                     'viewActivity' => $request->user()?->can('view-activity') ?? false,
+                    'manageUsers' => $request->user()?->can('manage-users') ?? false,
                     'recordPreselection' => $request->user()?->can('record-preselection') ?? false,
                     'manageLots' => $request->user()?->can('manage-lots') ?? false,
                 ],

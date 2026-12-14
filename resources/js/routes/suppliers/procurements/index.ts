@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
 export const store = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
 store.url = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ store.url = (args: { supplier: number | { id: number } } | [supplier: number | {
 
 /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
 store.post = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ store.post = (args: { supplier: number | { id: number } } | [supplier: number | 
 
     /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
     const storeForm = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ store.post = (args: { supplier: number | { id: number } } | [supplier: number | 
 
             /**
 * @see \App\Http\Controllers\ProcurementController::store
- * @see app/Http/Controllers/ProcurementController.php:52
+ * @see app/Http/Controllers/ProcurementController.php:62
  * @route '/suppliers/{supplier}/procurements'
  */
         storeForm.post = (args: { supplier: number | { id: number } } | [supplier: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

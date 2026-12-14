@@ -183,6 +183,23 @@ class EngagementTest extends TestCase
                 ->where('procurements.0.has_document', false));
     }
 
+    public function test_the_engagement_list_offers_the_suppliers_to_record_an_engagement()
+    {
+        $supplier = $this->supplier();
+        Supplier::create(['name' => 'Ancien fournisseur', 'status' => SupplierStatus::Archived]);
+
+        $this->as(Role::Agent);
+        $this->get(route('procurements.index'))
+            ->assertInertia(fn ($page) => $page
+                ->has('suppliers', 1)
+                ->where('suppliers.0.value', (string) $supplier->id)
+                ->has('procurementStates'));
+
+        $this->as(Role::Director);
+        $this->get(route('procurements.index'))
+            ->assertInertia(fn ($page) => $page->has('suppliers', 0));
+    }
+
     public function test_the_engagement_list_filters_by_type_and_the_dashboard_counts_them()
     {
         $supplier = $this->supplier();

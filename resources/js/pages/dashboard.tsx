@@ -7,8 +7,9 @@ import {
     PageHero,
     SectionHeading,
 } from "@/components/page-hero";
-import { DashboardCharts } from "@/components/dashboard-charts";
-import type { Analytics } from "@/components/dashboard-charts";
+// Graphiques mis en commentaire (voir en bas de la page) :
+// import { DashboardCharts } from "@/components/dashboard-charts";
+// import type { Analytics } from "@/components/dashboard-charts";
 import { Reveal } from "@/components/reveal";
 import { ValidityBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -46,7 +47,7 @@ type Props = {
     }[];
     alerts: Alert[];
     topSuppliers: { id: number; name: string; amount: number }[];
-    analytics: Analytics;
+    // analytics: Analytics;
 };
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
@@ -142,7 +143,7 @@ export default function Dashboard({
     alerts,
     topSuppliers,
     engagements,
-    analytics,
+    // analytics,
 }: Props) {
     const { auth } = usePage().props;
 
@@ -278,6 +279,11 @@ export default function Dashboard({
                 </Reveal>
             </section>
 
+            {/* GRAPHIQUES DU TABLEAU DE BORD - mis en commentaire.
+                Pour les réactiver : supprimer cette ligne de commentaire et la ligne de fin plus bas,
+                puis décommenter les deux imports « dashboard-charts » en haut du fichier
+                et la ligne « analytics » (type Props et paramètres de Dashboard).
+                Côté serveur : décommenter la ligne « analytics » dans app/Http/Controllers/DashboardController.php.
             <section className="border-t bg-muted/40 py-12 md:py-16">
                 <div className={pageContainer}>
                     <Reveal>
@@ -296,6 +302,7 @@ export default function Dashboard({
                     </Reveal>
                 </div>
             </section>
+            FIN DES GRAPHIQUES */}
 
             {auth.can.manageSuppliers && (
                 <section className="bg-brand py-12 text-center text-navy md:py-16">

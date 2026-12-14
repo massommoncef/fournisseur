@@ -1,5 +1,5 @@
 import { Link, usePage } from "@inertiajs/react";
-import { Building2, FileText, History, Layers, LayoutGrid } from "lucide-react";
+import { Building2, FileText, History, KeyRound, Layers, LayoutGrid } from "lucide-react";
 import AppLogo from "@/components/app-logo";
 import { NavMain } from "@/components/nav-main";
 import { NavUser } from "@/components/nav-user";
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sidebar";
 import { dashboard } from "@/routes";
 import { index as activity } from "@/routes/activity";
+import { index as users } from "@/routes/users";
 import { index as lots } from "@/routes/lots";
 import { index as procurements } from "@/routes/procurements";
 import { index as suppliers } from "@/routes/suppliers";
@@ -41,6 +42,15 @@ export function AppSidebar() {
                       title: "Journal des actions",
                       href: activity(),
                       icon: History,
+                  },
+              ]
+            : []),
+        ...(auth.can.manageUsers
+            ? [
+                  {
+                      title: "Comptes",
+                      href: users(),
+                      icon: KeyRound,
                   },
               ]
             : []),
