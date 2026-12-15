@@ -208,7 +208,7 @@ function PreselectionDialog({
             <DialogTrigger asChild>
                 <Button variant="outline" size="lg" className={heroGhostButton}>
                     <BadgeCheck />
-                    Décision COPEO
+                    Décision de présélection
                 </Button>
             </DialogTrigger>
             <DialogContent>
@@ -300,7 +300,7 @@ function PreselectionDialog({
                                             )
                                             .join(
                                                 ", ",
-                                            )}. La COPEO ajoute la qualité de l'offre et la capacité financière (20 points).`}
+                                            )}. La commission ajoute la qualité de l'offre et la capacité financière (20 points).`}
                                 </p>
                             </Field>
                             <Button type="submit" disabled={processing}>
@@ -700,7 +700,7 @@ function GridCard({ grid }: { grid: PrequalificationGrid }) {
             <p className="mt-0.5 text-xs text-muted-foreground">
                 Calcul indicatif selon l'article 17 du cahier des charges. La
                 qualité de l'offre et la capacité financière (20 points) sont
-                appréciées par la COPEO.
+                appréciées par la commission.
             </p>
             <table className="mt-3 w-full text-sm">
                 <tbody>
@@ -750,8 +750,8 @@ function GridCard({ grid }: { grid: PrequalificationGrid }) {
 
 const preselectionLabels: Record<string, string> = {
     valid: "Présélection en cours de validité",
-    expired: "Présélection expirée : nouvelle décision COPEO nécessaire",
-    none: "Pas de présélection COPEO (facultative)",
+    expired: "Présélection expirée : nouvelle décision nécessaire",
+    none: "Pas de présélection (facultative)",
 };
 
 function SelectionSection({
@@ -807,7 +807,7 @@ function SelectionSection({
                     </div>
                 </dl>
 
-                {/* Présélection COPEO : facultative depuis la réunion du 29/11/2026 (plus de fichier type 3). */}
+                {/* Présélection : facultative depuis la réunion du 29/11/2026 (plus de fichier type 3). */}
                 <div className="rounded-md border bg-background p-4">
                     <p className="flex items-center gap-2 text-sm font-bold text-ink dark:text-white">
                         <ShieldCheck className="size-4" aria-hidden />
@@ -836,7 +836,7 @@ function SelectionSection({
                         </p>
                     )}
                     <p className="mt-3 mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-                        Critères du cahier des charges (COPEO)
+                        Critères du cahier des charges
                     </p>
                     <ul className="grid gap-1.5">
                         <Check ok={supplier.is_national}>

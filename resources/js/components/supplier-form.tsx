@@ -207,7 +207,7 @@ export function SupplierForm({
                                 id="founded_at"
                                 label="Date de création de l'entreprise"
                                 error={errors.founded_at}
-                                hint="La présélection COPEO exige au moins trois ans d'existence."
+                                hint="La présélection exige au moins trois ans d'existence."
                             >
                                 <Input
                                     id="founded_at"
@@ -279,7 +279,7 @@ export function SupplierForm({
                         </legend>
                         <p className="mb-3 text-sm text-muted-foreground">
                             Ces informations alimentent le barème de l'analyse
-                            technique de la COPEO : expérience, moyens humains
+                            technique : expérience, moyens humains
                             et matériels, qualification.
                         </p>
                         <div className="grid gap-4 sm:grid-cols-2">

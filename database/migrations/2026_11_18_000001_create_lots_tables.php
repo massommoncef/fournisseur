@@ -2,23 +2,10 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Lots (domaines) de départ. La liste reste modifiable depuis l'écran « Lots ».
-     * Les lots de travaux exigent la liste des moyens matériels pour un fournisseur de type 3.
-     */
-    private const DEFAULT_LOTS = [
-        ['Études', false],
-        ['Génie civil', true],
-        ['Travaux', true],
-        ['Fournitures', false],
-        ['Prestations de service', false],
-    ];
-
     public function up(): void
     {
         Schema::create('lots', function (Blueprint $table) {
@@ -37,13 +24,8 @@ return new class extends Migration
             $table->index('supplier_id');
         });
 
-        DB::table('lots')->insert(array_map(fn (array $lot) => [
-            'name' => $lot[0],
-            'requires_equipment_list' => $lot[1],
-            'is_active' => true,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ], self::DEFAULT_LOTS));
+        // Plus de lots de départ : les lots du cahier des charges sont créés par CdcLotSeeder,
+        // et les domaines (travaux, services et études, fournitures) sont fixes.
     }
 
     public function down(): void

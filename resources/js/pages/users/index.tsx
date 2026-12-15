@@ -1,5 +1,5 @@
 import { Form, Head, usePage } from '@inertiajs/react';
-import { KeyRound, Pencil, Plus, ShieldCheck, UserRound } from 'lucide-react';
+import { KeyRound, Pencil, Plus, ShieldCheck, Trash2, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { Field, NativeSelect } from '@/components/form-controls';
 import { pageContainer, PageHero } from '@/components/page-hero';
@@ -16,7 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import { index, store, update } from '@/routes/users';
+import { destroy, index, store, update } from '@/routes/users';
 
 /**
  * Page « Comptes » : réservée à l'administrateur.
@@ -38,8 +38,10 @@ type RoleOption = { value: string; label: string; description: string };
 type Props = { users: Account[]; roles: RoleOption[] };
 
 const roleTones: Record<string, string> = {
-    manager: 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200',
-    agent: 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-300',
+    manager_dca: 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200',
+    manager_dus: 'border-orange-300 bg-orange-50 text-orange-900 dark:border-orange-800 dark:bg-orange-950 dark:text-orange-200',
+    agent_dca: 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-300',
+    agent_dus: 'border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-300',
     director: 'border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-900 dark:bg-violet-950 dark:text-violet-300',
     admin: 'border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200',
 };
@@ -49,11 +51,54 @@ function RoleBadge({ role, label }: { role: string; label: string }) {
         <span
             className={cn(
                 'inline-flex items-center rounded-sm border px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap',
-                roleTones[role] ?? roleTones.agent,
+                roleTones[role] ?? roleTones.agent_dca,
             )}
         >
             {label}
         </span>
+    );
+}
+
+/** Suppression d'un compte, après confirmation. Jamais proposée sur son propre compte. */
+function DeleteAccountDialog({ account }: { account: Account }) {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+                <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-red-700 hover:bg-red-50 hover:text-red-800 dark:text-red-400 dark:hover:bg-red-950"
+                    aria-label={`Supprimer le compte de ${account.name}`}
+                >
+                    <Trash2 />
+                    Supprimer
+                </Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Supprimer le compte de {account.name} ?</DialogTitle>
+                    <DialogDescription>
+                        La personne ne pourra plus se connecter. Les fiches, documents et engagements qu'elle a saisis sont
+                        conservés, et la suppression est inscrite au journal des actions.
+                    </DialogDescription>
+                </DialogHeader>
+                <Form action={destroy(account.id)} onSuccess={() => setOpen(false)} className="flex justify-end gap-2">
+                    {({ processing }) => (
+                        <>
+                            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                                Annuler
+                            </Button>
+                            <Button type="submit" variant="destructive" disabled={processing}>
+                                {processing && <Spinner />}
+                                Supprimer le compte
+                            </Button>
+                        </>
+                    )}
+                </Form>
+            </DialogContent>
+        </Dialog>
     );
 }
 
@@ -127,7 +172,7 @@ function AccountDialog({
                                     id={`role-${account?.id ?? 'new'}`}
                                     name="role"
                                     required
-                                    defaultValue={account?.role ?? roles[1]?.value}
+                                    defaultValue={account?.role ?? roles[2]?.value}
                                     options={roles}
                                     disabled={self}
                                 />
@@ -183,7 +228,7 @@ export default function UsersIndex({ users, roles }: Props) {
             <PageHero
                 eyebrow="Administration"
                 title="Comptes utilisateurs"
-                description="Créez les comptes des utilisateurs et attribuez à chacun son profil. Chaque création ou modification est inscrite au journal des actions."
+                description="Créez les comptes des utilisateurs et attribuez à chacun son profil. Chaque création, modification ou suppression est inscrite au journal des actions."
                 actions={<AccountDialog roles={roles} />}
                 stats={[
                     { label: 'Comptes', value: users.length },
@@ -192,7 +237,7 @@ export default function UsersIndex({ users, roles }: Props) {
             />
 
             <div className={`${pageContainer} grid gap-6 py-8`}>
-                <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Les profils">
+                <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Les profils">
                     {roles.map((role) => (
                         <div key={role.value} className="rounded-md border bg-card p-4">
                             <div className="flex items-center justify-between gap-2">
@@ -263,7 +308,10 @@ export default function UsersIndex({ users, roles }: Props) {
                                             )}
                                         </td>
                                         <td className="px-5 py-3.5 text-right">
-                                            <AccountDialog roles={roles} account={user} self={self} />
+                                            <div className="flex justify-end gap-1">
+                                                <AccountDialog roles={roles} account={user} self={self} />
+                                                {!self && <DeleteAccountDialog account={user} />}
+                                            </div>
                                         </td>
                                     </tr>
                                 );

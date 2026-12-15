@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\LotController::update
- * @see app/Http/Controllers/LotController.php:59
+ * @see app/Http/Controllers/LotController.php:60
  * @route '/lots/{lot}'
  */
 export const update = (args: { lot: number | { id: number } } | [lot: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -149,7 +149,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\LotController::update
- * @see app/Http/Controllers/LotController.php:59
+ * @see app/Http/Controllers/LotController.php:60
  * @route '/lots/{lot}'
  */
 update.url = (args: { lot: number | { id: number } } | [lot: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -182,7 +182,7 @@ update.url = (args: { lot: number | { id: number } } | [lot: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\LotController::update
- * @see app/Http/Controllers/LotController.php:59
+ * @see app/Http/Controllers/LotController.php:60
  * @route '/lots/{lot}'
  */
 update.put = (args: { lot: number | { id: number } } | [lot: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -192,7 +192,7 @@ update.put = (args: { lot: number | { id: number } } | [lot: number | { id: numb
 
     /**
 * @see \App\Http\Controllers\LotController::update
- * @see app/Http/Controllers/LotController.php:59
+ * @see app/Http/Controllers/LotController.php:60
  * @route '/lots/{lot}'
  */
     const updateForm = (args: { lot: number | { id: number } } | [lot: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -207,7 +207,7 @@ update.put = (args: { lot: number | { id: number } } | [lot: number | { id: numb
 
             /**
 * @see \App\Http\Controllers\LotController::update
- * @see app/Http/Controllers/LotController.php:59
+ * @see app/Http/Controllers/LotController.php:60
  * @route '/lots/{lot}'
  */
         updateForm.put = (args: { lot: number | { id: number } } | [lot: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

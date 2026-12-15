@@ -80,13 +80,15 @@ function LotDialog({ lot, parts }: { lot?: LotRow; parts: Option[] }) {
                                 </Field>
                                 <Field
                                     id="lot_part"
-                                    label="Prestation"
+                                    label="Domaine de travail"
+                                    required
                                     error={errors.part}
                                 >
                                     <NativeSelect
                                         id="lot_part"
                                         name="part"
-                                        placeholder="Non classé"
+                                        required
+                                        placeholder="Choisir le domaine"
                                         defaultValue={lot?.part ?? ''}
                                         options={parts}
                                     />
@@ -118,22 +120,6 @@ function LotDialog({ lot, parts }: { lot?: LotRow; parts: Option[] }) {
                                     defaultValue={lot?.description ?? ''}
                                 />
                             </Field>
-                            <label className="flex items-start gap-2.5 text-sm">
-                                <input
-                                    type="checkbox"
-                                    name="requires_equipment_list"
-                                    value="1"
-                                    defaultChecked={
-                                        lot?.requires_equipment_list
-                                    }
-                                    className="mt-0.5 size-4 accent-(--strong)"
-                                />
-                                <span>
-                                    La liste des moyens matériels est exigée
-                                    pour la présélection COPEO (dossier
-                                    technique du cahier des charges)
-                                </span>
-                            </label>
                             {lot && (
                                 <label className="flex items-start gap-2.5 text-sm">
                                     <input
@@ -211,16 +197,11 @@ export default function LotsIndex({ lots, parts }: Props) {
                                         >
                                             {lotTitle(lot)}
                                         </Link>
-                                        <div className="text-xs text-muted-foreground">
-                                            {[
-                                                lot.description,
-                                                lot.requires_equipment_list
-                                                    ? 'Liste des moyens matériels exigée (COPEO)'
-                                                    : null,
-                                            ]
-                                                .filter(Boolean)
-                                                .join(' · ')}
-                                        </div>
+                                        {lot.description && (
+                                            <div className="text-xs text-muted-foreground">
+                                                {lot.description}
+                                            </div>
+                                        )}
                                     </td>
                                     <td className="px-5 py-3.5 whitespace-nowrap">
                                         {lot.part_label ?? '—'}

@@ -163,14 +163,7 @@ return [
     'features' => [
         Features::resetPasswords(),
         Features::emailVerification(),
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-            // 'window' => 0
-        ]),
-        Features::passkeys([
-            'confirmPassword' => true,
-        ]),
+        // Double authentification et passkeys désactivées : connexion par e-mail et mot de passe uniquement.
     ],
 
 ];

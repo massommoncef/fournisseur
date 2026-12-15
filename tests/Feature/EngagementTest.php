@@ -63,7 +63,7 @@ class EngagementTest extends TestCase
     public function test_an_agent_records_an_engagement_with_its_attachment()
     {
         $supplier = $this->supplier();
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
 
         $this->post(route('suppliers.procurements.store', $supplier), $this->payload([
             'document' => UploadedFile::fake()->create('bon-de-commande.pdf', 30, 'application/pdf'),
@@ -80,7 +80,7 @@ class EngagementTest extends TestCase
     public function test_an_engagement_needs_a_known_type_a_reference_and_a_valid_attachment()
     {
         $supplier = $this->supplier();
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
 
         $this->post(route('suppliers.procurements.store', $supplier), $this->payload(['type' => 'type_3']))
             ->assertSessionHasErrors('type');
@@ -99,7 +99,7 @@ class EngagementTest extends TestCase
     public function test_an_engagement_can_be_corrected_and_its_attachment_replaced()
     {
         $supplier = $this->supplier();
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->post(route('suppliers.procurements.store', $supplier), $this->payload());
         $engagement = $supplier->procurements()->sole();
 
@@ -118,7 +118,7 @@ class EngagementTest extends TestCase
     public function test_the_attachment_is_downloaded_through_the_application_and_logged()
     {
         $supplier = $this->supplier();
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->post(route('suppliers.procurements.store', $supplier), $this->payload([
             'document' => UploadedFile::fake()->create('bon.pdf', 10, 'application/pdf'),
         ]));
@@ -158,7 +158,7 @@ class EngagementTest extends TestCase
             'type' => 'consultation', 'reference' => 'C-1', 'title' => 'Annulée', 'amount' => 50_000, 'state' => ProcurementState::Cancelled,
         ]);
 
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->patch(route('procurements.complete', $onTime), [
             'completed_at' => today()->subDays(6)->toDateString(),
             'quality_rating' => 5,
@@ -188,7 +188,7 @@ class EngagementTest extends TestCase
         $supplier = $this->supplier();
         Supplier::create(['name' => 'Ancien fournisseur', 'status' => SupplierStatus::Archived]);
 
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->get(route('procurements.index'))
             ->assertInertia(fn ($page) => $page
                 ->has('suppliers', 1)
@@ -207,7 +207,7 @@ class EngagementTest extends TestCase
             $supplier->procurements()->create(['type' => $type, 'reference' => "R-{$i}", 'title' => 'X', 'amount' => 1000, 'state' => 'awarded']);
         }
 
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
         $this->get(route('procurements.index', ['type' => 'purchase_order']))
             ->assertInertia(fn ($page) => $page->where('procurements.total', 2)->where('procurements.data.0.type', 'purchase_order'));
         $this->get(route('procurements.index', ['type' => 'contract']))
@@ -223,7 +223,7 @@ class EngagementTest extends TestCase
 
     public function test_the_purchasing_workflow_of_v2_is_not_part_of_this_deliverable()
     {
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
 
         $this->get('/consultations')->assertNotFound();
         $this->get('/classement')->assertNotFound();

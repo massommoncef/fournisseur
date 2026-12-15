@@ -47,7 +47,7 @@ class SupplierTest extends TestCase
 
     public function test_new_suppliers_wait_for_validation_and_are_logged()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
 
         $this->post(route('suppliers.store'), ['name' => 'Nouveau', 'tax_id' => 'NIF-1'])->assertRedirect();
 
@@ -67,7 +67,7 @@ class SupplierTest extends TestCase
 
     public function test_duplicate_tax_id_is_rejected()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->supplier(['tax_id' => 'NIF-1']);
 
         $this->post(route('suppliers.store'), ['name' => 'Doublon', 'tax_id' => 'NIF-1'])->assertSessionHasErrors('tax_id');
@@ -75,7 +75,7 @@ class SupplierTest extends TestCase
 
     public function test_duplicate_name_is_rejected_even_without_identifiers()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $existing = $this->supplier(['name' => 'Grue Fictive EURL']);
 
         $this->post(route('suppliers.store'), ['name' => '  Grue   Fictive EURL '])->assertSessionHasErrors('name');
@@ -88,12 +88,12 @@ class SupplierTest extends TestCase
     {
         $mistake = $this->supplier(['name' => 'Doublon']);
 
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->delete(route('suppliers.destroy', $mistake))->assertForbidden();
         $this->as(Role::Admin);
         $this->delete(route('suppliers.destroy', $mistake))->assertForbidden();
 
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
         $this->delete(route('suppliers.destroy', $mistake))->assertRedirect(route('suppliers.index'));
         $this->assertDatabaseMissing('suppliers', ['id' => $mistake->id]);
         $this->assertDatabaseHas('activity_logs', ['action' => 'deleted', 'subject_id' => $mistake->id, 'subject_label' => 'Doublon']);
@@ -105,7 +105,7 @@ class SupplierTest extends TestCase
         $withHistory = $this->supplier(['name' => 'Avec affaire']);
         $withHistory->procurements()->create(['type' => 'contract', 'reference' => 'M-1', 'title' => 'Test', 'state' => 'awarded']);
 
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
         foreach ([$active, $withHistory] as $supplier) {
             $this->delete(route('suppliers.destroy', $supplier))->assertRedirect(route('suppliers.show', $supplier));
             $this->assertDatabaseHas('suppliers', ['id' => $supplier->id]);
@@ -117,12 +117,12 @@ class SupplierTest extends TestCase
         $supplier = $this->supplier();
         $payload = ['status' => 'active', 'status_reason' => 'Dossier complet'];
 
-        foreach ([Role::Agent, Role::Admin, Role::Director] as $role) {
+        foreach ([Role::AgentDca, Role::Admin, Role::Director] as $role) {
             $this->as($role);
             $this->patch(route('suppliers.status', $supplier), $payload)->assertForbidden();
         }
 
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
         $this->patch(route('suppliers.status', $supplier), ['status' => 'active'])->assertSessionHasErrors('status_reason');
         $this->patch(route('suppliers.status', $supplier), $payload)->assertRedirect();
 
@@ -135,7 +135,7 @@ class SupplierTest extends TestCase
     public function test_documents_are_private_validated_and_replaced()
     {
         Storage::fake('local');
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $supplier = $this->supplier();
 
         $this->post(route('suppliers.documents.store', $supplier), [
@@ -172,7 +172,7 @@ class SupplierTest extends TestCase
 
     public function test_activity_log_is_limited_to_administrators()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->get(route('activity.index'))->assertForbidden();
 
         $this->as(Role::Admin);
@@ -181,7 +181,7 @@ class SupplierTest extends TestCase
 
     public function test_agents_are_sent_from_the_dashboard_to_the_supplier_list()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->get(route('dashboard'))->assertRedirect(route('suppliers.index'));
     }
 }

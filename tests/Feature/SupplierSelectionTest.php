@@ -17,11 +17,21 @@ use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
- * Règles du fichier fournisseur : numéro, lots, pièces exigées par fichier, présélection COPEO (type 3).
+ * Règles du fichier fournisseur : numéro, lots, pièces exigées par fichier, présélection (type 3).
  */
 class SupplierSelectionTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Quelques lots numérotés et rangés dans leur domaine de travail.
+        Lot::create(['name' => 'Études', 'number' => 15, 'part' => LotPart::Services]);
+        Lot::create(['name' => 'Fournitures', 'number' => 40, 'part' => LotPart::Supplies]);
+        Lot::create(['name' => 'Travaux', 'number' => 1, 'part' => LotPart::Works, 'requires_equipment_list' => true]);
+    }
 
     private function as(Role $role): User
     {
@@ -53,7 +63,7 @@ class SupplierSelectionTest extends TestCase
 
     public function test_a_supplier_gets_an_automatic_number_lots_and_a_contact_person()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $lots = Lot::whereIn('name', ['Études', 'Fournitures'])->pluck('id')->all();
 
         $this->post(route('suppliers.store'), [
@@ -81,7 +91,7 @@ class SupplierSelectionTest extends TestCase
 
     public function test_unknown_lots_and_future_creation_dates_are_rejected()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
 
         $this->post(route('suppliers.store'), ['name' => 'X', 'lots' => [999]])->assertSessionHasErrors('lots.0');
         $this->post(route('suppliers.store'), ['name' => 'Z', 'founded_at' => today()->addDay()->toDateString()])->assertSessionHasErrors('founded_at');
@@ -109,7 +119,7 @@ class SupplierSelectionTest extends TestCase
     public function test_good_execution_certificates_accumulate_instead_of_replacing_each_other()
     {
         Storage::fake('local');
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $supplier = Supplier::create(['name' => 'Références']);
 
         foreach (['projet-a.pdf', 'projet-b.pdf'] as $name) {
@@ -127,10 +137,10 @@ class SupplierSelectionTest extends TestCase
         $supplier = $this->type3Candidate();
         $payload = ['preselected_at' => today()->toDateString(), 'preselection_reference' => 'PV COPEO 01/2026', 'preselection_score' => 62];
 
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->patch(route('suppliers.preselection', $supplier), $payload)->assertForbidden();
 
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
         $this->patch(route('suppliers.preselection', $supplier), $payload)->assertSessionHasErrors('preselection');
 
         $this->attach($supplier, [...SupplierDocument::REQUIRED_TYPES, ...SupplierDocument::TYPE_3_REQUIRED_TYPES]);
@@ -151,7 +161,7 @@ class SupplierSelectionTest extends TestCase
         $supplier = $this->type3Candidate();
         $this->attach($supplier, [...SupplierDocument::REQUIRED_TYPES, ...SupplierDocument::TYPE_3_REQUIRED_TYPES]);
         $payload = ['preselected_at' => today()->toDateString(), 'preselection_reference' => 'PV COPEO 02/2026'];
-        $this->as(Role::Manager);
+        $this->as(Role::ManagerDca);
 
         // Article 18 du cahier des charges : moins de 30/100, le soumissionnaire n'est pas retenu.
         $this->patch(route('suppliers.preselection', $supplier), [...$payload, 'preselection_score' => 29.5])
@@ -190,7 +200,7 @@ class SupplierSelectionTest extends TestCase
 
     public function test_the_supplier_form_accepts_the_prequalification_fields()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
 
         $this->post(route('suppliers.store'), [
             'name' => 'Société étrangère', 'country' => 'Italie', 'fax' => '+39 011 812 9000',
@@ -216,7 +226,7 @@ class SupplierSelectionTest extends TestCase
         $supplier->update(['preselected_at' => today()->subYears(2), 'preselection_reference' => 'PV ancien']);
         $this->assertSame('expired', $supplier->preselectionStatus());
 
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->put(route('suppliers.update', $supplier), ['name' => $supplier->name])->assertSessionHasNoErrors();
 
         $supplier->refresh();
@@ -234,19 +244,24 @@ class SupplierSelectionTest extends TestCase
 
     public function test_only_managers_and_admins_manage_lots_and_names_stay_unique()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         $this->get(route('lots.index'))->assertOk();
-        $this->post(route('lots.store'), ['name' => 'Électricité'])->assertForbidden();
+        $this->post(route('lots.store'), ['name' => 'Électricité', 'part' => 'travaux'])->assertForbidden();
 
-        $this->as(Role::Manager);
-        $this->post(route('lots.store'), ['name' => '  Électricité  ', 'requires_equipment_list' => '1'])->assertSessionHasNoErrors();
-        $this->post(route('lots.store'), ['name' => 'Électricité'])->assertSessionHasErrors('name');
+        $this->as(Role::ManagerDca);
+        // Le domaine de travail est obligatoire : il se choisit dans la liste fixe.
+        $this->post(route('lots.store'), ['name' => 'Électricité'])->assertSessionHasErrors('part');
+        $this->post(route('lots.store'), ['name' => 'Électricité', 'part' => 'autre'])->assertSessionHasErrors('part');
+        $this->post(route('lots.store'), ['name' => '  Électricité  ', 'part' => 'travaux'])->assertSessionHasNoErrors();
+        $this->post(route('lots.store'), ['name' => 'Électricité', 'part' => 'travaux'])->assertSessionHasErrors('name');
 
         $lot = Lot::firstWhere('name', 'Électricité');
+        $this->assertSame(LotPart::Works, $lot->part);
         $this->assertTrue($lot->requires_equipment_list);
 
-        $this->put(route('lots.update', $lot), ['name' => 'Électricité', 'is_active' => '0'])->assertSessionHasNoErrors();
+        $this->put(route('lots.update', $lot), ['name' => 'Électricité', 'part' => 'travaux', 'is_active' => '0'])->assertSessionHasNoErrors();
         $this->assertFalse($lot->fresh()->is_active);
+        $this->assertTrue($lot->fresh()->requires_equipment_list);
     }
 
     public function test_supplier_list_filters_by_lot_and_work_domain_and_pages_render()
@@ -266,7 +281,7 @@ class SupplierSelectionTest extends TestCase
 
     public function test_supplier_list_filters_by_wilaya_and_documents_counts_statuses_and_only_accepts_known_sorts()
     {
-        $this->as(Role::Agent);
+        $this->as(Role::AgentDca);
         Supplier::create(['name' => 'Alpha Oran', 'wilaya' => 'Oran', 'status' => SupplierStatus::Active]);
         Supplier::create(['name' => 'Beta Alger', 'wilaya' => 'Alger', 'status' => SupplierStatus::Pending]);
         $this->travel(1)->minutes();

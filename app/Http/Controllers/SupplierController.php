@@ -299,7 +299,7 @@ class SupplierController extends Controller
 
         $supplier->update($validated);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Présélection COPEO enregistrée, valable jusqu\'au '.$supplier->preselectionExpiresAt()->format('d/m/Y').'.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Présélection enregistrée, valable jusqu\'au '.$supplier->preselectionExpiresAt()->format('d/m/Y').'.']);
 
         return to_route('suppliers.show', $supplier);
     }

@@ -5,6 +5,8 @@ namespace Tests\Feature\Settings;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
@@ -13,55 +15,8 @@ class SecurityTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_security_page_is_displayed()
+    public function test_security_page_only_offers_the_password_change()
     {
-        $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
-
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-        ]);
-        Features::passkeys([
-            'confirmPassword' => true,
-        ]);
-
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
-            ->withSession(['auth.password_confirmed_at' => time()])
-            ->get(route('security.edit'))
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('settings/security')
-                ->where('canManagePasskeys', true)
-                ->where('passkeys', [])
-                ->where('canManageTwoFactor', true)
-                ->where('twoFactorEnabled', false),
-            );
-    }
-
-    public function test_security_page_requires_password_confirmation_when_enabled()
-    {
-        $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
-
-        $user = User::factory()->create();
-
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-        ]);
-
-        $response = $this->actingAs($user)
-            ->get(route('security.edit'));
-
-        $response->assertRedirect(route('password.confirm'));
-    }
-
-    public function test_security_page_renders_without_two_factor_when_feature_is_disabled()
-    {
-        $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
-
-        config(['fortify.features' => []]);
-
         $user = User::factory()->create();
 
         $this->actingAs($user)
@@ -70,12 +25,30 @@ class SecurityTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('settings/security')
-                ->where('canManagePasskeys', false)
-                ->where('passkeys', [])
-                ->where('canManageTwoFactor', false)
-                ->missing('twoFactorEnabled')
-                ->missing('requiresConfirmation'),
-            );
+                ->has('passwordRules')
+                ->missing('canManageTwoFactor')
+                ->missing('canManagePasskeys')
+                ->missing('passkeys'));
+    }
+
+    public function test_two_factor_and_passkeys_no_longer_exist_on_the_server()
+    {
+        $this->assertFalse(Features::enabled(Features::twoFactorAuthentication()));
+        $this->assertFalse(Features::enabled(Features::passkeys()));
+
+        foreach (['two-factor.login', 'two-factor.enable', 'passkey.login', 'passkey.store', 'well-known.passkeys'] as $name) {
+            $this->assertFalse(Route::has($name), "La route {$name} existe encore.");
+        }
+
+        $user = User::factory()->create();
+        $this->actingAs($user);
+        $this->post('/user/two-factor-authentication')->assertNotFound();
+        $this->post('/two-factor-challenge')->assertNotFound();
+        $this->get('/user/passkeys/options')->assertNotFound();
+        $this->post('/passkeys/login')->assertNotFound();
+
+        $this->assertFalse(Schema::hasTable('passkeys'));
+        $this->assertFalse(Schema::hasColumn('users', 'two_factor_secret'));
     }
 
     public function test_password_can_be_updated()

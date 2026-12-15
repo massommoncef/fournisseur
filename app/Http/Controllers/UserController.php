@@ -25,8 +25,10 @@ class UserController extends Controller
      * Ce que chaque profil peut faire, affiché sur la page pour choisir le bon profil.
      */
     private const ROLE_DESCRIPTIONS = [
-        'manager' => 'Saisit et décide : valide, suspend ou archive les fournisseurs.',
-        'agent' => 'Saisit les fournisseurs, leurs documents et leur historique. Aucune décision.',
+        'manager_dca' => 'DCA : saisit et décide (valide, suspend ou archive les fournisseurs).',
+        'manager_dus' => 'DUS : saisit et décide (valide, suspend ou archive les fournisseurs).',
+        'agent_dca' => 'DCA : saisit les fournisseurs, leurs documents et leur historique. Aucune décision.',
+        'agent_dus' => 'DUS : saisit les fournisseurs, leurs documents et leur historique. Aucune décision.',
         'director' => 'Consulte tout en lecture seule, avec le tableau de bord.',
         'admin' => 'Crée les comptes et consulte le journal des actions. Aucune saisie.',
     ];
@@ -52,7 +54,7 @@ class UserController extends Controller
                 'created_at' => $user->created_at?->toDateString(),
                 'last_login' => isset($lastLogins[$user->id]) ? (string) $lastLogins[$user->id] : null,
             ]),
-            'roles' => collect([Role::Manager, Role::Agent, Role::Director, Role::Admin])->map(fn (Role $role) => [
+            'roles' => collect([Role::ManagerDca, Role::ManagerDus, Role::AgentDca, Role::AgentDus, Role::Director, Role::Admin])->map(fn (Role $role) => [
                 'value' => $role->value,
                 'label' => $role->label(),
                 'description' => self::ROLE_DESCRIPTIONS[$role->value],
@@ -108,6 +110,28 @@ class UserController extends Controller
         ActivityLog::record('updated', $user, ['old' => array_intersect_key($old, $changes), 'new' => $changes]);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Compte de {$user->name} mis à jour."]);
+
+        return to_route('users.index');
+    }
+
+    /**
+     * Suppression d'un compte : réservée à l'administrateur, jamais sur son propre compte.
+     * Les fiches, documents et engagements saisis par ce compte sont conservés ; le journal garde la trace de la suppression.
+     */
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        Gate::authorize('manage-users');
+
+        if ($user->is($request->user())) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => 'Vous ne pouvez pas supprimer votre propre compte.']);
+
+            return to_route('users.index');
+        }
+
+        ActivityLog::record('deleted', $user, ['old' => ['account_name' => $user->name, 'email' => $user->email, 'role' => $user->role->label()]]);
+        $user->delete();
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Compte de {$user->name} supprimé."]);
 
         return to_route('users.index');
     }

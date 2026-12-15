@@ -49,7 +49,8 @@ class LotController extends Controller
     {
         Gate::authorize('manage-lots');
 
-        Lot::create($this->validated($request));
+        // La liste des moyens matériels fait partie du dossier technique de chaque lot.
+        Lot::create([...$this->validated($request), 'requires_equipment_list' => true]);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Lot ajouté.']);
 
@@ -78,14 +79,15 @@ class LotController extends Controller
 
         $validated = $request->validate([
             'number' => ['nullable', 'integer', 'between:1,999', Rule::unique('lots')->ignore($lot?->id)],
-            'part' => ['nullable', Rule::enum(LotPart::class)],
+            'part' => ['required', Rule::enum(LotPart::class)],
             'name' => ['required', 'string', 'max:120', Rule::unique('lots')->ignore($lot?->id)],
             'description' => ['nullable', 'string', 'max:255'],
         ], [
             'name.unique' => 'Ce lot existe déjà.',
             'number.unique' => 'Ce numéro de lot est déjà attribué.',
+            'part.required' => 'Choisissez le domaine de travail du lot.',
         ]);
 
-        return [...$validated, 'requires_equipment_list' => $request->boolean('requires_equipment_list')];
+        return $validated;
     }
 }

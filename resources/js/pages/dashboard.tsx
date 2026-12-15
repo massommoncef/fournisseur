@@ -227,7 +227,7 @@ export default function Dashboard({
                             {
                                 label: "En retard, à relancer",
                                 value: stats.engagements_overdue,
-                                detail: `${stats.preselection_expiring} présélection(s) COPEO à renouveler`,
+                                detail: `${stats.preselection_expiring} présélection(s) à renouveler`,
                                 href: procurements({
                                     query: { execution: "overdue" },
                                 }),

@@ -152,8 +152,8 @@ class DatabaseSeeder extends Seeder
         Storage::disk('local')->deleteDirectory('engagements');
 
         $admin = $this->user('Administrateur Démo', 'admin@encc.test', Role::Admin);
-        $manager = $this->user('Responsable Démo', 'responsable@encc.test', Role::Manager);
-        $agent = $this->user('Agent Démo', 'agent@encc.test', Role::Agent);
+        $manager = $this->user('Responsable DCA Démo', 'responsable@encc.test', Role::ManagerDca);
+        $agent = $this->user('Agent DCA Démo', 'agent@encc.test', Role::AgentDca);
         $this->user('Direction Démo', 'direction@encc.test', Role::Director);
 
         // Les lots génériques de l'installation sont remplacés par ceux du cahier des charges.
@@ -287,7 +287,7 @@ class DatabaseSeeder extends Seeder
 
         $supplier->update([
             'preselected_at' => $decidedAt,
-            'preselection_reference' => sprintf('PV COPEO n° %03d/%d (simulation)', 10 + $index, $decidedAt->year),
+            'preselection_reference' => sprintf('PV n° %03d/%d (simulation)', 10 + $index, $decidedAt->year),
             'preselection_score' => min(100, $computed + 12 + $index % 7),
         ]);
     }
